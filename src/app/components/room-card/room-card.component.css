@@ -1,0 +1,37 @@
+.card {
+  border-radius: 12px;
+  transition: box-shadow 0.2s;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 250px;
+}
+
+.card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.card-text {
+  margin-bottom: 0.5rem;
+}
+
+.btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+@media (max-width: 576px) {
+  .card {
+    min-height: 180px;
+    padding: 0.5rem;
+  }
+  .card-title {
+    font-size: 1rem;
+  }
+}

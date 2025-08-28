@@ -1,0 +1,29 @@
+<div class="modal-header">
+  <h5 class="modal-title">Book Room</h5>
+</div>
+<div class="modal-body">
+  <form [formGroup]="bookForm">
+    <div class="mb-3">
+      <label for="guestName" class="form-label">Guest Name</label>
+      <input id="guestName" type="text" class="form-control" formControlName="guestName" />
+      <div *ngIf="bookForm.get('guestName')?.invalid && bookForm.get('guestName')?.touched" class="text-danger">
+        Guest name is required.
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="checkin" class="form-label">Check In</label>
+      <input id="checkin" type="date" class="form-control" formControlName="checkin" />
+      <div *ngIf="bookForm.get('checkin')?.invalid && bookForm.get('checkin')?.touched" class="text-danger">
+        Check in date is required.
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="checkout" class="form-label">Check Out</label>
+      <input id="checkout" type="date" class="form-control" formControlName="checkout" />
+      <div *ngIf="bookForm.get('checkout')?.invalid && bookForm.get('checkout')?.touched" class="text-danger">
+        Check out date is required.
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="bookForm.invalid">Book</button>
+  </form>
+</div>

@@ -1,0 +1,16 @@
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title">Room {{ room.name }}</h5>
+    <p class="card-text">Type: {{ room.type }}</p>
+    <p class="card-text">Price: RM{{ room.price }}</p>
+    <p class="card-text">
+      <span ngClass="room.available ? 'text-success' : 'text-danger'">
+        {{ room.available ? 'Available' : 'Booked' }}
+      </span>
+    </p>
+    <button class="btn btn-primary" [disabled]="!room.available"
+      (click)="onBook.emit(room)">
+      Book
+    </button>
+  </div>
+</div>
